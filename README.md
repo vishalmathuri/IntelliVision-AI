@@ -104,3 +104,38 @@ Vishal Mathuri
 GitHub: https://github.com/vishalmathuri
 
 LinkedIn: https://linkedin.com/in/vishal-mathuri
+
+## Part 3 — Document Extraction, OCR and NLP
+
+Implemented a document-processing pipeline supporting:
+
+- PDF text extraction using PyMuPDF.
+- OCR for scanned PDF pages and images using Tesseract.
+- Image preprocessing using OpenCV.
+- DOCX paragraph and table extraction.
+- CSV extraction using Pandas.
+- Text cleaning and normalization.
+- Extractive text summarization.
+- Named Entity Recognition (NER) using spaCy.
+- Persistent analysis results using PostgreSQL and SQLAlchemy.
+- Asynchronous document processing using FastAPI.
+
+### Analysis API
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/v1/documents/{document_id}/process` | Process a document |
+| GET | `/api/v1/documents/{document_id}/analysis` | Retrieve document analysis |
+| GET | `/api/v1/documents/{document_id}/text` | Retrieve extracted text |
+
+### Analysis output
+
+The pipeline provides extracted text, summary, named entities, extraction method, page count, word count and character count.
+
+Analysis results are persisted in the `document_analyses` PostgreSQL table.
+
+### Validation
+
+- Ruff linting and formatting.
+- 24 automated tests passed.
+- Alembic migration: `e09413fbc87a`.

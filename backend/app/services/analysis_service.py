@@ -26,7 +26,7 @@ async def process_document(
     if document is None:
         raise LookupError("Document not found.")
 
-    file_path = Path(document.storage_path).resolve()
+    file_path = (STORAGE_ROOT / document.storage_path).resolve()
 
     # Prevent paths outside the configured storage directory.
     if not file_path.is_relative_to(STORAGE_ROOT):
