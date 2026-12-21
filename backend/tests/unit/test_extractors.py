@@ -2,8 +2,8 @@
 
 from pathlib import Path
 
-import pymupdf as fitz
 import pandas as pd
+import pymupdf as fitz
 from docx import Document
 
 from app.pipelines.extraction.dispatcher import extract_document
