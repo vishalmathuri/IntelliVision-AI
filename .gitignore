@@ -1,0 +1,44 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node.js
+node_modules/
+dist/
+build/
+*.log
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+
+# Uploaded and generated documents
+storage/documents/*
+!storage/documents/.gitkeep
+
+storage/temp/*
+!storage/temp/.gitkeep
+
+storage/processed/*
+storage/vector_indexes/*
+
+# Generated model files
+*.h5
+*.keras
+*.pt
+*.pth
+*.onnx
