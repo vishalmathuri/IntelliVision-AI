@@ -24,6 +24,18 @@ class Settings(BaseSettings):
     max_upload_size_mb: int = 25
     log_level: str = "INFO"
 
+    # RAG configuration
+    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    embedding_dimension: int = 384
+    rag_chunk_size: int = 1200
+    rag_chunk_overlap: int = 200
+    rag_top_k: int = 5
+
+    # Ollama runs locally by default.
+    ollama_base_url: str = "http://127.0.0.1:11434"
+    ollama_model: str = "llama3.2:3b"
+    ollama_timeout_seconds: float = 180.0
+
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / ".env",
         env_file_encoding="utf-8",

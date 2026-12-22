@@ -139,3 +139,99 @@ Analysis results are persisted in the `document_analyses` PostgreSQL table.
 - Ruff linting and formatting.
 - 24 automated tests passed.
 - Alembic migration: `e09413fbc87a`.
+
+
+
+## Part 4 — Retrieval-Augmented Generation (RAG)
+
+IntelliVision AI supports document-specific question answering using
+local embeddings, PostgreSQL pgvector, semantic retrieval, and Ollama.
+
+### RAG architecture
+
+1. Extracted document text is divided into overlapping chunks.
+2. Sentence Transformers generates 384-dimensional embeddings.
+3. Chunk text and embeddings are stored in PostgreSQL using pgvector.
+4. A user's question is converted into an embedding.
+5. PostgreSQL retrieves the most relevant chunks using cosine similarity.
+6. Ollama generates an answer using the retrieved context.
+7. The API returns the answer and its source chunks.
+
+### Technologies
+
+- Sentence Transformers
+- all-MiniLM-L6-v2
+- PostgreSQL 16
+- pgvector
+- Ollama
+- FastAPI
+- SQLAlchemy
+- Alembic
+
+### RAG setup
+
+Install dependencies:
+
+```bash
+cd backend
+uv sync
+```
+
+Start PostgreSQL:
+
+```bash
+cd ..
+docker compose up -d
+```
+
+Install and download the Ollama model:
+
+```bash
+ollama pull llama3.2:3b
+```
+
+Run database migrations:
+
+```bash
+cd backend
+uv run alembic upgrade head
+```
+
+Start the backend:
+
+```bash
+uv run uvicorn app.main:app --reload
+```
+
+### Document question-answering workflow
+
+1. Upload a document.
+2. Process the document.
+3. Index the document.
+4. Ask questions about its content.
+
+Index endpoint:
+
+`POST /api/v1/documents/{document_id}/index`
+
+Question endpoint:
+
+`POST /api/v1/documents/{document_id}/ask`
+
+Example request:
+
+```json
+{
+  "question": "What are the main challenges discussed in this document?",
+  "top_k": 5
+}
+```
+
+The answer includes the retrieved source chunks and similarity scores.
+
+### Notes
+
+- The embedding model is downloaded on first use.
+- Ollama runs locally and does not require a paid LLM API key.
+- Re-indexing replaces the previous chunks for that document.
+- Deleting a document cascades to its indexed chunks.
