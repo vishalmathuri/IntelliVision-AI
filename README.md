@@ -235,3 +235,24 @@ The answer includes the retrieved source chunks and similarity scores.
 - Ollama runs locally and does not require a paid LLM API key.
 - Re-indexing replaces the previous chunks for that document.
 - Deleting a document cascades to its indexed chunks.
+
+
+## AI Document Classification
+
+IntelliVision AI includes a TensorFlow/Keras text-classification pipeline
+for categorizing processed documents into six categories:
+
+- Resume
+- Invoice
+- Contract
+- Report
+- Research Paper
+- Other
+
+### Training
+
+From the backend directory:
+
+```bash
+uv run python data/classification/create_dataset.py
+uv run python -m app.ml.train_classifier

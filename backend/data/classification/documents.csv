@@ -1,0 +1,73 @@
+text,label
+"A scientific study presenting a hypothesis, experimental design, dataset and research findings.",research_paper
+"A tax invoice showing supplier information, taxable value, GST and grand total.",invoice
+"A partnership agreement establishing responsibilities, ownership shares and decision-making procedures.",contract
+"A system evaluation report containing test results, limitations and improvement suggestions.",report
+"A candidate employment history with job titles, organizations, responsibilities and achievements.",resume
+An accounts payable invoice with purchase order number and payment due date.,invoice
+"A vendor payment document containing invoice reference, billing address and due date.",invoice
+A memorandum of understanding setting out the parties' commitments and agreed conditions.,contract
+A conference paper introducing a research problem and evaluating a proposed approach.,research_paper
+"A professional biography containing career achievements, education and employment details.",resume
+"An annual business report summarizing revenue, expenses, growth and operational performance.",report
+"A market analysis report presenting industry trends, competitor activity and business opportunities.",report
+"An incident report describing an event, its impact, investigation and corrective actions.",report
+"An academic research paper containing an abstract, literature review, methodology, results and references.",research_paper
+"A purchase invoice listing goods, quantities, tax rate and final payable amount.",invoice
+"A research manuscript with abstract, keywords, equations, citations and bibliography.",research_paper
+"A rental agreement outlining rent, deposit, property responsibilities and lease duration.",contract
+A scholarly article comparing existing methods and reporting experimental results.,research_paper
+An informational handout describing general guidance and frequently asked questions.,other
+A personal letter discussing everyday matters and unrelated topics.,other
+"A doctoral research manuscript with literature review, methodology and experimental evaluation.",research_paper
+"A general document with miscellaneous content, observations and informal commentary.",other
+"A financial report analyzing costs, profits, budgets and organizational performance.",report
+"A monthly operations report detailing workload, service levels and performance metrics.",report
+"A supplier bill containing invoice date, itemized charges and remittance details.",invoice
+"An empirical study describing participants, data collection, analysis and findings.",research_paper
+"An employment contract specifying salary, job responsibilities, working hours and notice period.",contract
+"A graduate resume presenting university education, coursework, projects and relevant skills.",resume
+A billing statement requesting payment for delivered products and completed services.,invoice
+A general information sheet describing miscellaneous topics without a specialized document purpose.,other
+"A peer reviewed publication describing methods, experiments, results and conclusions.",research_paper
+A receipt document recording a transaction reference and the amount paid.,invoice
+A meeting note listing discussion points and informal follow-up reminders.,other
+"A legal agreement between two parties defining obligations, terms, conditions and termination provisions.",contract
+"A general personal note containing reminders, miscellaneous observations and informal thoughts.",other
+"A developer profile describing experience with Python, JavaScript, databases and cloud platforms.",resume
+"A project status report describing completed milestones, risks and outstanding tasks.",report
+A literature review synthesizing previous scientific publications and identifying research gaps.,research_paper
+"A curriculum vitae with contact information, career objective, experience and references.",resume
+"A journal article discussing related work, statistical analysis and scholarly citations.",research_paper
+"A customer invoice detailing item prices, discounts, taxes and amount payable.",invoice
+A confidentiality agreement restricting disclosure of confidential business information.,contract
+A technical professional resume showing software development experience and engineering skills.,resume
+"A candidate curriculum vitae listing education, professional experience, technical skills and qualifications.",resume
+A short memo communicating routine administrative information to a group.,other
+"A technical project report documenting architecture, implementation, testing and recommendations.",report
+A collection of personal notes and reminders about everyday activities.,other
+"An academic paper evaluating a model using experiments, metrics and a discussion section.",research_paper
+"A service agreement describing deliverables, payment obligations, liability and dispute resolution.",contract
+"A consulting agreement covering professional services, compensation and termination clauses.",contract
+"A management report reviewing productivity, performance indicators and operational results.",report
+"An audit report documenting findings, compliance issues and corrective recommendations.",report
+"A research progress report summarizing activities, outcomes and future work.",report
+"An invoice listing invoice number, billing date, vendor, customer, line items and total amount due.",invoice
+A correspondence message discussing an ordinary non-contractual matter.,other
+An announcement sharing general information about an upcoming community event.,other
+"A quarterly performance report presenting business metrics, trends and observations.",report
+"A licensing agreement describing permitted usage, restrictions and intellectual property rights.",contract
+A notice communicating basic information and general instructions.,other
+"A newsletter containing community updates, announcements and general interest information.",other
+"An application resume highlighting skills, internships, projects and academic qualifications.",resume
+"A software engineer resume describing programming languages, employment history and completed projects.",resume
+"A job applicant profile with career summary, academic background and work experience.",resume
+"A scientific publication presenting observations, discussion and references to prior studies.",research_paper
+"A job seeker's CV containing education, work history, certifications and personal summary.",resume
+"A commercial bill showing quantities, unit prices, subtotal, tax and payment instructions.",invoice
+"A service invoice with hourly charges, service descriptions and payment terms.",invoice
+"A software development contract defining scope, milestones, intellectual property and acceptance criteria.",contract
+"A vendor agreement specifying service levels, payment terms and contractual obligations.",contract
+"A legal document defining indemnification, governing law and contractual responsibilities.",contract
+"A CV outlining previous roles, responsibilities, certifications and technical expertise.",resume
+"A sales invoice with product descriptions, customer details and outstanding balance.",invoice
