@@ -280,3 +280,4 @@ footer {
     font-size: 27px;
   }
 }
+.auth-page{display:grid;place-items:center;min-height:85vh}.auth-card{width:min(100%,430px);padding:34px;background:white;border:1px solid #e7eaf0;border-radius:16px;box-shadow:0 16px 50px #17255412}.auth-card h1{margin:10px 0}.auth-card label{display:grid;gap:7px;margin:18px 0;font-weight:600;font-size:14px}.auth-card input{width:100%;padding:12px;border:1px solid #d7dce5;border-radius:8px;font:inherit}.auth-card>button{width:100%;border:0;border-radius:8px;background:#5267df;color:white;padding:12px;font-weight:600;cursor:pointer}.auth-card>button:disabled{opacity:.6}.link-button{border:0;background:none;color:#5267df;cursor:pointer}.header-actions{display:flex;gap:10px;align-items:center}

@@ -1,10 +1,1 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.tsx'
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+import{StrictMode}from"react";import{createRoot}from"react-dom/client";import"./index.css";import App from"./App";import Login from"./Login";import{AuthProvider,useAuth}from"./auth";function Root(){const{user,ready}=useAuth();if(!ready)return <main className="page"><div className="loading">Restoring secure session…</div></main>;return user?<App/>:<Login/>;}createRoot(document.getElementById("root")!).render(<StrictMode><AuthProvider><Root/></AuthProvider></StrictMode>);
