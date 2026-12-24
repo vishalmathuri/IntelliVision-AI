@@ -2,6 +2,7 @@ from fastapi import APIRouter
 
 from app.api.v1.endpoints import (
     analysis,
+    analytics,
     classification,
     documents,
     health,
@@ -14,3 +15,4 @@ api_router.include_router(documents.router)
 api_router.include_router(analysis.router)
 api_router.include_router(rag.router)
 api_router.include_router(classification.router)
+api_router.include_router(analytics.router)
