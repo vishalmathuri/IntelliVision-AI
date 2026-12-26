@@ -1,9 +1,11 @@
 from functools import lru_cache
 from pathlib import Path
+
 from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
+
 
 class Settings(BaseSettings):
     app_name: str = "IntelliVision AI"
@@ -27,20 +29,29 @@ class Settings(BaseSettings):
     jwt_secret: str = Field(default="", repr=False)
     access_token_minutes: int = Field(default=15, ge=5, le=60)
     refresh_token_days: int = Field(default=14, ge=1, le=30)
-    model_config = SettingsConfigDict(env_file=PROJECT_ROOT / ".env", env_file_encoding="utf-8", case_sensitive=False, extra="ignore")
+    model_config = SettingsConfigDict(
+        env_file=PROJECT_ROOT / ".env",
+        env_file_encoding="utf-8",
+        case_sensitive=False,
+        extra="ignore",
+    )
 
     @model_validator(mode="after")
     def validate_auth_settings(self):
         if self.auth_enabled and len(self.jwt_secret.encode()) < 32:
-            raise ValueError("JWT_SECRET must contain at least 32 bytes when AUTH_ENABLED=true.")
+            raise ValueError(
+                "JWT_SECRET must contain at least 32 bytes when AUTH_ENABLED=true."
+            )
         if self.app_env == "production" and not self.auth_enabled:
             raise ValueError("Authentication cannot be disabled in production.")
         if self.registration_enabled and not self.auth_enabled:
             raise ValueError("REGISTRATION_ENABLED requires AUTH_ENABLED.")
         return self
 
+
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
+
 
 settings = get_settings()

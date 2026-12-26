@@ -3,18 +3,24 @@ import re
 import shutil
 import uuid
 from pathlib import Path
+
 import aiofiles
 from fastapi import UploadFile
 from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.core.config import settings
 from app.models.document import Document
-from app.services.document_validator import DocumentValidationError, validate_document_file
+from app.services.document_validator import (
+    DocumentValidationError,
+    validate_document_file,
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 STORAGE_ROOT = PROJECT_ROOT / "storage"
 DOCUMENT_STORAGE = STORAGE_ROOT / "documents"
 TEMP_STORAGE = STORAGE_ROOT / "temp"
 CHUNK_SIZE = 1024 * 1024
+
 
 def sanitize_filename(filename: str) -> str:
     filename = filename.replace("\\", "/").split("/")[-1].strip()
@@ -23,10 +29,23 @@ def sanitize_filename(filename: str) -> str:
         raise DocumentValidationError("Invalid filename.")
     return safe_name
 
-async def save_uploaded_document(upload: UploadFile, db: AsyncSession, user_id: uuid.UUID) -> Document:
+
+async def save_uploaded_document(
+    upload: UploadFile, db: AsyncSession, user_id: uuid.UUID
+) -> Document:
     original_filename = sanitize_filename(upload.filename or "")
     extension = Path(original_filename).suffix.lower()
-    if extension not in {".pdf", ".docx", ".csv", ".png", ".jpg", ".jpeg", ".webp", ".tiff", ".bmp"}:
+    if extension not in {
+        ".pdf",
+        ".docx",
+        ".csv",
+        ".png",
+        ".jpg",
+        ".jpeg",
+        ".webp",
+        ".tiff",
+        ".bmp",
+    }:
         raise DocumentValidationError("Unsupported file extension.")
     max_size = settings.max_upload_size_mb * 1024 * 1024
     document_id = uuid.uuid4()
@@ -41,7 +60,9 @@ async def save_uploaded_document(upload: UploadFile, db: AsyncSession, user_id: 
             while chunk := await upload.read(CHUNK_SIZE):
                 file_size += len(chunk)
                 if file_size > max_size:
-                    raise DocumentValidationError(f"File exceeds the {settings.max_upload_size_mb} MB limit.")
+                    raise DocumentValidationError(
+                        f"File exceeds the {settings.max_upload_size_mb} MB limit."
+                    )
                 sha256.update(chunk)
                 await destination.write(chunk)
         if file_size == 0:
@@ -49,9 +70,16 @@ async def save_uploaded_document(upload: UploadFile, db: AsyncSession, user_id: 
         mime_type = validate_document_file(temp_path, extension)
         directory.mkdir(parents=True, exist_ok=True)
         shutil.move(str(temp_path), str(final_path))
-        document = Document(id=document_id, user_id=user_id, original_filename=original_filename,
-            storage_path=str(final_path.relative_to(STORAGE_ROOT)), mime_type=mime_type,
-            file_size=file_size, sha256_hash=sha256.hexdigest(), status="uploaded")
+        document = Document(
+            id=document_id,
+            user_id=user_id,
+            original_filename=original_filename,
+            storage_path=str(final_path.relative_to(STORAGE_ROOT)),
+            mime_type=mime_type,
+            file_size=file_size,
+            sha256_hash=sha256.hexdigest(),
+            status="uploaded",
+        )
         db.add(document)
         await db.commit()
         await db.refresh(document)
