@@ -3,6 +3,8 @@ from app.models.document_analysis import DocumentAnalysis
 from app.models.document_chunk import DocumentChunk
 from app.models.document_classification import DocumentClassification
 from app.models.processing_job import ProcessingJob
+from app.models.refresh_session import RefreshSession
+from app.models.user import User
 
 __all__ = [
     "Document",
@@ -10,4 +12,6 @@ __all__ = [
     "DocumentChunk",
     "DocumentClassification",
     "ProcessingJob",
+    "RefreshSession",
+    "User",
 ]
