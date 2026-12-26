@@ -1,8 +1,10 @@
 """PostgreSQL queue operations with row-level locking and lease recovery."""
 from datetime import UTC, datetime, timedelta
 from uuid import UUID
-from sqlalchemy import select
+
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.models.document import Document
 from app.models.processing_job import ProcessingJob
 
@@ -42,6 +44,17 @@ async def claim_next_job(db: AsyncSession, worker_id: str) -> ProcessingJob | No
     await db.commit()
     await db.refresh(job)
     return job
+
+
+async def heartbeat_job(db: AsyncSession, job_id: UUID, worker_id: str) -> None:
+    await db.execute(
+        update(ProcessingJob).where(
+            ProcessingJob.id == job_id,
+            ProcessingJob.status == "processing",
+            ProcessingJob.worker_id == worker_id,
+        ).values(locked_at=datetime.now(UTC))
+    )
+    await db.commit()
 
 
 async def recover_stale_jobs(db: AsyncSession, lease_seconds: int) -> int:
