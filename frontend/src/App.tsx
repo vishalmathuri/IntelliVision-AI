@@ -15,7 +15,9 @@ import "./App.css";
 const API =
   import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000/api/v1";
 
-type Job = { id: string; document_id: string; status: string; attempt_count: number; max_attempts: number; error_message: string | null; created_at: string };\n\ntype Count = {
+type Job = { id: string; document_id: string; status: string; attempt_count: number; max_attempts: number; error_message: string | null; created_at: string };
+
+type Count = {
   name: string;
   count: number;
   percentage: number;
@@ -56,9 +58,28 @@ export default function App() {
   const [data, setData] = useState<Data | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [days, setDays] = useState(30);\n  const [jobs, setJobs] = useState<Job[]>([]);\n  const [jobsError, setJobsError] = useState("");
+  const [days, setDays] = useState(30);
+  const [jobs, setJobs] = useState<Job[]>([]);
+  const [jobsError, setJobsError] = useState("");
 
-  async function loadJobs() {\n    try {\n      const response = await apiFetch(API + "/jobs?limit=12");\n      if (!response.ok) throw new Error(`Jobs request failed (${response.status}).`);\n      setJobs(await response.json());\n      setJobsError("");\n    } catch (e) { setJobsError(e instanceof Error ? e.message : "Unable to load jobs."); }\n  }\n\n  async function retryJob(id: string) {\n    try {\n      const response = await apiFetch(API + `/jobs/${id}/retry`, { method: "POST" });\n      if (!response.ok) throw new Error(`Retry failed (${response.status}).`);\n      await loadJobs();\n    } catch (e) { setJobsError(e instanceof Error ? e.message : "Unable to retry job."); }\n  }\n\n  async function load() {
+  async function loadJobs() {
+    try {
+      const response = await apiFetch(API + "/jobs?limit=12");
+      if (!response.ok) throw new Error(`Jobs request failed (${response.status}).`);
+      setJobs(await response.json());
+      setJobsError("");
+    } catch (e) { setJobsError(e instanceof Error ? e.message : "Unable to load jobs."); }
+  }
+
+  async function retryJob(id: string) {
+    try {
+      const response = await apiFetch(API + `/jobs/${id}/retry`, { method: "POST" });
+      if (!response.ok) throw new Error(`Retry failed (${response.status}).`);
+      await loadJobs();
+    } catch (e) { setJobsError(e instanceof Error ? e.message : "Unable to retry job."); }
+  }
+
+  async function load() {
     setLoading(true);
     setError("");
 
@@ -201,7 +222,13 @@ export default function App() {
         </select>
       </div>
 
-      <section className="panel jobs-panel">\n        <div className="panel-heading"><div><h2>Recent processing jobs</h2><p>Live status refreshes every 5 seconds.</p></div><button className="refresh-button" onClick={() => void loadJobs()}>Refresh jobs</button></div>\n        {jobsError && <div className="notice">{jobsError}</div>}\n        {jobs.length === 0 ? <div className="empty">No processing jobs yet. Upload a document to start.</div> : <div className="job-list">{jobs.map(job => <article className="job-row" key={job.id}><div className="job-main"><strong>{job.document_id.slice(0, 8)}…</strong><span className={`job-status ${job.status}`}>{job.status}</span><small>Attempts: {job.attempt_count}/{job.max_attempts}</small>{job.error_message && <small className="job-error">{job.error_message}</small>}</div>{job.status === "failed" && <button className="refresh-button" onClick={() => void retryJob(job.id)}>Retry</button>}</article>)}</div>}\n      </section>\n\n      <Suspense fallback={<div className="loading">Loading charts…</div>}>
+      <section className="panel jobs-panel">
+        <div className="panel-heading"><div><h2>Recent processing jobs</h2><p>Live status refreshes every 5 seconds.</p></div><button className="refresh-button" onClick={() => void loadJobs()}>Refresh jobs</button></div>
+        {jobsError && <div className="notice">{jobsError}</div>}
+        {jobs.length === 0 ? <div className="empty">No processing jobs yet. Upload a document to start.</div> : <div className="job-list">{jobs.map(job => <article className="job-row" key={job.id}><div className="job-main"><strong>{job.document_id.slice(0, 8)}…</strong><span className={`job-status ${job.status}`}>{job.status}</span><small>Attempts: {job.attempt_count}/{job.max_attempts}</small>{job.error_message && <small className="job-error">{job.error_message}</small>}</div>{job.status === "failed" && <button className="refresh-button" onClick={() => void retryJob(job.id)}>Retry</button>}</article>)}</div>}
+      </section>
+
+      <Suspense fallback={<div className="loading">Loading charts…</div>}>
         <AnalyticsCharts data={data} number={fmt} />
       </Suspense>
 
