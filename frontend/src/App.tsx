@@ -128,6 +128,12 @@ export default function App() {
     void load();
   }, [days, user?.id]);
 
+  useEffect(() => {
+    void loadJobs();
+    const intervalId = window.setInterval(() => void loadJobs(), 5000);
+    return () => window.clearInterval(intervalId);
+  }, [user?.id]);
+
   if (loading && !data) {
     return (
       <main className="page">
