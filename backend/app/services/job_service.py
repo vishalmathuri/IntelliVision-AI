@@ -2,7 +2,7 @@
 from datetime import UTC, datetime, timedelta
 from uuid import UUID
 
-from sqlalchemy import select, update
+from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.document import Document
@@ -10,6 +10,8 @@ from app.models.processing_job import ProcessingJob
 
 
 async def enqueue_document_job(db: AsyncSession, document_id: UUID) -> ProcessingJob:
+    # Serialize submissions for one document until the caller commits.
+    await db.execute(select(func.pg_advisory_xact_lock(func.hashtext(str(document_id)))))
     result = await db.execute(
         select(ProcessingJob).where(
             ProcessingJob.document_id == document_id,
