@@ -24,6 +24,8 @@ class Settings(BaseSettings):
     ollama_base_url: str = "http://127.0.0.1:11434"
     ollama_model: str = "llama3.2:3b"
     ollama_timeout_seconds: float = 180.0
+    worker_poll_interval_seconds: int = Field(default=2, ge=1, le=60)
+    worker_lease_seconds: int = Field(default=900, ge=60, le=86400)
     auth_enabled: bool = True
     registration_enabled: bool = False
     jwt_secret: str = Field(default="", repr=False)
@@ -39,9 +41,7 @@ class Settings(BaseSettings):
     @model_validator(mode="after")
     def validate_auth_settings(self):
         if self.auth_enabled and len(self.jwt_secret.encode()) < 32:
-            raise ValueError(
-                "JWT_SECRET must contain at least 32 bytes when AUTH_ENABLED=true."
-            )
+            raise ValueError("JWT_SECRET must contain at least 32 bytes when AUTH_ENABLED=true.")
         if self.app_env == "production" and not self.auth_enabled:
             raise ValueError("Authentication cannot be disabled in production.")
         if self.registration_enabled and not self.auth_enabled:
