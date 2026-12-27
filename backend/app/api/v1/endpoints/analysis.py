@@ -46,7 +46,10 @@ async def read_document_analysis(
     await require_document(db, document_id, user)
     analysis = await get_document_analysis(db, document_id)
     if analysis is None:
-        raise HTTPException(status_code=404, detail="Analysis not found. Wait for processing to complete.")
+        raise HTTPException(
+            status_code=404,
+            detail="Analysis not found. Wait for processing to complete.",
+        )
     return serialize_analysis(analysis)
 
 
@@ -59,7 +62,10 @@ async def read_document_text(
     await require_document(db, document_id, user)
     analysis = await get_document_analysis(db, document_id)
     if analysis is None:
-        raise HTTPException(status_code=404, detail="Extracted text not found. Wait for processing to complete.")
+        raise HTTPException(
+            status_code=404,
+            detail="Extracted text not found. Wait for processing to complete.",
+        )
     return DocumentTextRead(
         document_id=document_id,
         extracted_text=analysis.extracted_text,

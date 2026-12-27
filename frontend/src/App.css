@@ -284,3 +284,228 @@ footer {
 
 .jobs-panel{margin:20px 0}.job-list{display:grid;gap:10px;margin-top:18px}.job-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid #edf0f5}.job-main{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-width:0}.job-main strong{font-family:ui-monospace,monospace;font-size:13px;color:#35405a}.job-main small{font-size:12px;color:#8790a2}.job-status{font-size:11px;font-weight:700;text-transform:uppercase;padding:5px 8px;border-radius:20px;background:#eef1f7;color:#5c667b}.job-status.queued{background:#fff4df;color:#956000}.job-status.processing{background:#e8efff;color:#3156bd}.job-status.completed{background:#e4f6ee;color:#14734d}.job-status.failed{background:#ffebed;color:#b42335}.job-error{max-width:100%;overflow-wrap:anywhere;color:#b42335!important}
 @media(max-width:620px){.job-row,.job-main{align-items:flex-start}.job-row{flex-direction:column}.job-main{flex-direction:column;gap:7px}}
+
+
+
+/* Document upload */
+.upload-panel {
+  margin: 20px 0;
+}
+
+.upload-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.upload-heading h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.upload-heading p {
+  margin: 0;
+  color: #778198;
+  font-size: 13px;
+}
+
+.upload-heading > svg {
+  color: #5267df;
+}
+
+.upload-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 225px;
+  padding: 28px 20px;
+  border: 2px dashed #d4daea;
+  border-radius: 12px;
+  background: #fafbff;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.upload-dropzone.dragging {
+  border-color: #5267df;
+  background: #f0f3ff;
+}
+
+.upload-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #edf0ff;
+  color: #5267df;
+}
+
+.upload-dropzone h3 {
+  margin: 15px 0 5px;
+  font-size: 16px;
+}
+
+.upload-dropzone p {
+  margin: 0 0 15px;
+  color: #778198;
+  font-size: 13px;
+}
+
+.choose-file-button,
+.upload-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: #5267df;
+  color: white;
+  padding: 11px 17px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.choose-file-button:hover,
+.upload-button:hover:not(:disabled) {
+  background: #4055c7;
+}
+
+.choose-file-button:disabled,
+.upload-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.upload-formats {
+  margin-top: 15px;
+  color: #8790a2;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.selected-file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 13px 15px;
+  border: 1px solid #e2e7f1;
+  border-radius: 9px;
+  background: white;
+}
+
+.selected-file-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: #5267df;
+}
+
+.selected-file-info > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.selected-file-info strong {
+  overflow-wrap: anywhere;
+  color: #303b55;
+  font-size: 13px;
+}
+
+.selected-file-info span {
+  color: #8790a2;
+  font-size: 12px;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e2e7f1;
+  border-radius: 8px;
+  background: white;
+  color: #68738a;
+  cursor: pointer;
+}
+
+.icon-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.upload-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.upload-error {
+  background: #fff0f0;
+  color: #b42335;
+}
+
+.upload-success {
+  background: #eaf8f0;
+  color: #14734d;
+}
+
+.upload-message svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.upload-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.upload-actions > span {
+  color: #8790a2;
+  font-size: 12px;
+}
+
+.spin {
+  animation: upload-spin 1s linear infinite;
+}
+
+@keyframes upload-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 620px) {
+  .upload-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .upload-button {
+    width: 100%;
+  }
+
+  .upload-dropzone {
+    padding: 24px 14px;
+  }
+}

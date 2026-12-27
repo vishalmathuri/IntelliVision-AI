@@ -24,5 +24,12 @@ def test_processing_job_document_foreign_key():
 def test_processing_job_has_retry_and_lease_fields():
     table = Base.metadata.tables["processing_jobs"]
 
-    assert {"attempt_count", "max_attempts", "available_at", "worker_id", "locked_at", "updated_at"} <= set(table.columns.keys())
+    assert {
+        "attempt_count",
+        "max_attempts",
+        "available_at",
+        "worker_id",
+        "locked_at",
+        "updated_at",
+    } <= set(table.columns.keys())
     assert table.c.status.default.arg == "queued"

@@ -1,7 +1,9 @@
 from uuid import UUID
+
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.api.deps import get_current_user
 from app.db.session import get_db
 from app.models.document import Document
@@ -24,8 +26,11 @@ async def list_jobs(
     user: User = Depends(get_current_user),
 ):
     result = await db.execute(
-        select(ProcessingJob).join(Document, Document.id == ProcessingJob.document_id)
-        .where(job_scope(user)).order_by(ProcessingJob.created_at.desc()).limit(limit)
+        select(ProcessingJob)
+        .join(Document, Document.id == ProcessingJob.document_id)
+        .where(job_scope(user))
+        .order_by(ProcessingJob.created_at.desc())
+        .limit(limit)
     )
     return result.scalars().all()
 
@@ -37,7 +42,8 @@ async def get_job(
     user: User = Depends(get_current_user),
 ):
     result = await db.execute(
-        select(ProcessingJob).join(Document, Document.id == ProcessingJob.document_id)
+        select(ProcessingJob)
+        .join(Document, Document.id == ProcessingJob.document_id)
         .where(ProcessingJob.id == job_id, job_scope(user))
     )
     job = result.scalar_one_or_none()
@@ -53,7 +59,8 @@ async def retry_failed_job(
     user: User = Depends(get_current_user),
 ):
     result = await db.execute(
-        select(ProcessingJob).join(Document, Document.id == ProcessingJob.document_id)
+        select(ProcessingJob)
+        .join(Document, Document.id == ProcessingJob.document_id)
         .where(ProcessingJob.id == job_id, job_scope(user))
     )
     job = result.scalar_one_or_none()
@@ -62,4 +69,6 @@ async def retry_failed_job(
     try:
         return await retry_job(db, job)
     except ValueError as exc:
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT, detail=str(exc)
+        ) from exc

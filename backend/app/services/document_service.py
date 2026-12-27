@@ -11,7 +11,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import settings
 from app.models.document import Document
 from app.models.processing_job import ProcessingJob
-from app.services.document_validator import DocumentValidationError, validate_document_file
+from app.services.document_validator import (
+    DocumentValidationError,
+    validate_document_file,
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 STORAGE_ROOT = PROJECT_ROOT / "storage"
@@ -28,10 +31,22 @@ def sanitize_filename(filename: str) -> str:
     return safe_name
 
 
-async def save_uploaded_document(upload: UploadFile, db: AsyncSession, user_id: uuid.UUID) -> Document:
+async def save_uploaded_document(
+    upload: UploadFile, db: AsyncSession, user_id: uuid.UUID
+) -> Document:
     original_filename = sanitize_filename(upload.filename or "")
     extension = Path(original_filename).suffix.lower()
-    if extension not in {".pdf", ".docx", ".csv", ".png", ".jpg", ".jpeg", ".webp", ".tiff", ".bmp"}:
+    if extension not in {
+        ".pdf",
+        ".docx",
+        ".csv",
+        ".png",
+        ".jpg",
+        ".jpeg",
+        ".webp",
+        ".tiff",
+        ".bmp",
+    }:
         raise DocumentValidationError("Unsupported file extension.")
     max_size = settings.max_upload_size_mb * 1024 * 1024
     document_id = uuid.uuid4()
@@ -46,7 +61,9 @@ async def save_uploaded_document(upload: UploadFile, db: AsyncSession, user_id: 
             while chunk := await upload.read(CHUNK_SIZE):
                 file_size += len(chunk)
                 if file_size > max_size:
-                    raise DocumentValidationError(f"File exceeds the {settings.max_upload_size_mb} MB limit.")
+                    raise DocumentValidationError(
+                        f"File exceeds the {settings.max_upload_size_mb} MB limit."
+                    )
                 sha256.update(chunk)
                 await destination.write(chunk)
         if file_size == 0:
@@ -55,12 +72,21 @@ async def save_uploaded_document(upload: UploadFile, db: AsyncSession, user_id: 
         directory.mkdir(parents=True, exist_ok=True)
         shutil.move(str(temp_path), str(final_path))
         document = Document(
-            id=document_id, user_id=user_id, original_filename=original_filename,
-            storage_path=str(final_path.relative_to(STORAGE_ROOT)), mime_type=mime_type,
-            file_size=file_size, sha256_hash=sha256.hexdigest(), status="queued",
+            id=document_id,
+            user_id=user_id,
+            original_filename=original_filename,
+            storage_path=str(final_path.relative_to(STORAGE_ROOT)),
+            mime_type=mime_type,
+            file_size=file_size,
+            sha256_hash=sha256.hexdigest(),
+            status="queued",
         )
         db.add(document)
-        db.add(ProcessingJob(document_id=document_id, job_type="document_pipeline", status="queued"))
+        db.add(
+            ProcessingJob(
+                document_id=document_id, job_type="document_pipeline", status="queued"
+            )
+        )
         await db.commit()
         await db.refresh(document)
         return document
