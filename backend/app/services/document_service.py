@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.models.document import Document
+from app.models.processing_job import ProcessingJob
 from app.services.document_validator import (
     DocumentValidationError,
     validate_document_file,
@@ -78,9 +79,14 @@ async def save_uploaded_document(
             mime_type=mime_type,
             file_size=file_size,
             sha256_hash=sha256.hexdigest(),
-            status="uploaded",
+            status="queued",
         )
         db.add(document)
+        db.add(
+            ProcessingJob(
+                document_id=document_id, job_type="document_pipeline", status="queued"
+            )
+        )
         await db.commit()
         await db.refresh(document)
         return document

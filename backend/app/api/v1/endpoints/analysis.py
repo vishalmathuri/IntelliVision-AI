@@ -8,8 +8,10 @@ from app.api.v1.endpoints.documents import require_document
 from app.db.session import get_db
 from app.models.document_analysis import DocumentAnalysis
 from app.models.user import User
-from app.schemas.analysis import AnalysisMessage, DocumentAnalysisRead, DocumentTextRead
-from app.services.analysis_service import get_document_analysis, process_document
+from app.schemas.analysis import DocumentAnalysisRead, DocumentTextRead
+from app.schemas.jobs import ProcessingJobRead
+from app.services.analysis_service import get_document_analysis
+from app.services.job_service import enqueue_document_job
 
 router = APIRouter(prefix="/documents", tags=["Document Intelligence"])
 
@@ -20,8 +22,8 @@ def serialize_analysis(analysis: DocumentAnalysis) -> DocumentAnalysisRead:
 
 @router.post(
     "/{document_id}/process",
-    response_model=AnalysisMessage,
-    status_code=status.HTTP_200_OK,
+    response_model=ProcessingJobRead,
+    status_code=status.HTTP_202_ACCEPTED,
 )
 async def process_document_endpoint(
     document_id: UUID,
@@ -29,22 +31,10 @@ async def process_document_endpoint(
     user: User = Depends(get_current_user),
 ):
     await require_document(db, document_id, user)
-    try:
-        analysis = await process_document(db, document_id)
-        return AnalysisMessage(
-            message="Document processed successfully.",
-            document_id=document_id,
-            analysis=serialize_analysis(analysis),
-        )
-    except LookupError as exc:
-        raise HTTPException(status_code=404, detail=str(exc)) from exc
-    except (ValueError, FileNotFoundError) as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-    except Exception as exc:
-        await db.rollback()
-        raise HTTPException(
-            status_code=500, detail="Document processing failed."
-        ) from exc
+    job = await enqueue_document_job(db, document_id)
+    await db.commit()
+    await db.refresh(job)
+    return job
 
 
 @router.get("/{document_id}/analysis", response_model=DocumentAnalysisRead)
@@ -57,7 +47,8 @@ async def read_document_analysis(
     analysis = await get_document_analysis(db, document_id)
     if analysis is None:
         raise HTTPException(
-            status_code=404, detail="Analysis not found. Process the document first."
+            status_code=404,
+            detail="Analysis not found. Wait for processing to complete.",
         )
     return serialize_analysis(analysis)
 
@@ -73,7 +64,7 @@ async def read_document_text(
     if analysis is None:
         raise HTTPException(
             status_code=404,
-            detail="Extracted text not found. Process the document first.",
+            detail="Extracted text not found. Wait for processing to complete.",
         )
     return DocumentTextRead(
         document_id=document_id,

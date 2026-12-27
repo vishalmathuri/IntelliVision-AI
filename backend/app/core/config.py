@@ -41,7 +41,9 @@ class Settings(BaseSettings):
     @model_validator(mode="after")
     def validate_auth_settings(self):
         if self.auth_enabled and len(self.jwt_secret.encode()) < 32:
-            raise ValueError("JWT_SECRET must contain at least 32 bytes when AUTH_ENABLED=true.")
+            raise ValueError(
+                "JWT_SECRET must contain at least 32 bytes when AUTH_ENABLED=true."
+            )
         if self.app_env == "production" and not self.auth_enabled:
             raise ValueError("Authentication cannot be disabled in production.")
         if self.registration_enabled and not self.auth_enabled:
